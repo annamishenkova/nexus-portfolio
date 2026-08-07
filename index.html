@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anna Mishenkova — Portfolio</title>
+<meta name="description" content="Game designer, developer, and QA specialist based in Finland. Selected work, experience, and contact." />
+<style>
+  :root { --bg:#020617; --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.10); --text:#e2e8f0; --muted:#94a3b8; --indigo:#818cf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:72rem; margin:0 auto; padding:0 1.5rem; }
+  section { padding:6rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+  .eyebrow { font-size:.7rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--indigo); }
+  h2 { margin-top:.75rem; font-size:2.25rem; font-weight:700; color:#fff; letter-spacing:-.02em; }
+  /* nav */
+  header { position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter:blur(12px); background:rgba(2,6,23,.8); border-bottom:1px solid var(--border); }
+  nav { display:flex; align-items:center; justify-content:space-between; height:4rem; }
+  .brand { font-weight:600; color:#fff; }
+  .nav-links { display:flex; gap:.25rem; align-items:center; }
+  .nav-links a { padding:.5rem .75rem; font-size:.875rem; color:#cbd5e1; border-radius:.375rem; }
+  .nav-links a:hover { color:#fff; background:rgba(255,255,255,.05); }
+  .btn-ghost { margin-left:.5rem; padding:.5rem 1rem; font-size:.875rem; font-weight:500; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); border-radius:.5rem; }
+  /* hero */
+  .hero { position:relative; padding-top:10rem; padding-bottom:8rem; overflow:hidden; }
+  .hero::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:60rem; height:60rem; background:radial-gradient(circle,rgba(79,70,229,.2),transparent 70%); filter:blur(120px); z-index:-1; }
+  .badge { display:inline-flex; align-items:center; gap:.5rem; padding:.375rem .75rem; border-radius:9999px; border:1px solid var(--border); background:rgba(255,255,255,.05); font-size:.75rem; color:#cbd5e1; margin-bottom:2rem; }
+  .badge .dot { width:.5rem; height:.5rem; border-radius:9999px; background:var(--indigo); }
+  h1 { font-size:clamp(2.5rem,6vw,4.5rem); font-weight:700; line-height:1.05; letter-spacing:-.02em; color:#fff; }
+  .grad { background:linear-gradient(90deg,#14b8a6,#a78bfa,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { margin-top:1.5rem; max-width:42rem; color:var(--muted); font-size:1.05rem; }
+  .cta-row { margin-top:2.5rem; display:flex; flex-wrap:wrap; gap:1rem; }
+  .btn-primary { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.5rem; border-radius:.75rem; background:#fff; color:#020617; font-weight:500; font-size:.875rem; }
+  .btn-secondary { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.5rem; border-radius:.75rem; background:rgba(255,255,255,.05); color:#fff; font-weight:500; font-size:.875rem; border:1px solid rgba(255,255,255,.15); }
+  .stats { margin-top:4rem; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; max-width:42rem; }
+  .stats dt { font-size:1.875rem; font-weight:700; color:#fff; }
+  .stats dd { font-size:.75rem; color:var(--muted); margin-top:.25rem; }
+  /* about */
+  .about-grid { display:grid; grid-template-columns:3fr 2fr; gap:3rem; align-items:start; }
+  .about-grid p { color:var(--muted); margin-top:1rem; }
+  .pillars { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .pillar { padding:1.25rem; border-radius:1rem; border:1px solid var(--border); background:var(--card); }
+  .pillar h3 { margin-top:.75rem; font-size:.875rem; font-weight:600; color:#fff; }
+  .pillar p { margin-top:.4rem; font-size:.75rem; color:var(--muted); }
+  .pillar .ic { width:1.5rem; height:1.5rem; color:var(--indigo); }
+  /* projects */
+  .proj-head { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:1rem; margin-bottom:3rem; }
+  .proj-head p { font-size:.875rem; color:var(--muted); max-width:24rem; }
+  .proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+  .card { padding:1.5rem; border-radius:1rem; border:1px solid var(--border); background:var(--card); transition:.2s; }
+  .card:hover { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.2); }
+  .card.feat { grid-column:span 2; }
+  .card-top { display:flex; justify-content:space-between; align-items:start; gap:1rem; }
+  .card-ic { width:2.75rem; height:2.75rem; border-radius:.75rem; display:grid; place-items:center; background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(217,70,239,.2)); border:1px solid var(--border); color:#a5b4fc; }
+  .card h3 { font-weight:600; color:#fff; }
+  .feat-tag { font-size:.625rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#e879f9; }
+  .card p { margin-top:1rem; font-size:.875rem; color:var(--muted); }
+  .tags { margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+  .tag { padding:.25rem .625rem; font-size:.75rem; color:#cbd5e1; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:.375rem; }
+  .card-foot { margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:.75rem; color:#64748b; }
+  .card-foot span:last-child { color:var(--indigo); font-weight:500; }
+  /* experience */
+  .timeline { position:relative; }
+  .timeline::before { content:""; position:absolute; left:1rem; top:0; bottom:0; width:1px; background:rgba(255,255,255,.1); }
+  .tl-item { position:relative; padding-left:3.5rem; margin-bottom:2rem; }
+  .tl-node { position:absolute; left:0; top:1.5rem; width:2rem; height:2rem; border-radius:9999px; background:var(--bg); border:1px solid rgba(255,255,255,.15); display:grid; place-items:center; color:var(--indigo); font-size:.75rem; }
+  .tl-card { padding:1.25rem; border-radius:1rem; border:1px solid var(--border); background:var(--card); }
+  .tl-period { font-size:.75rem; color:var(--indigo); font-weight:500; }
+  .tl-card h3 { margin-top:.25rem; font-weight:600; color:#fff; }
+  .tl-card .org { font-size:.875rem; color:var(--muted); }
+  .tl-card p { margin-top:.5rem; font-size:.875rem; color:var(--muted); }
+  /* contact */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+  .contact-grid p { color:var(--muted); margin-top:1rem; }
+  .contact-list { margin-top:2rem; display:flex; flex-direction:column; gap:.75rem; }
+  .contact-item { display:flex; align-items:center; gap:.75rem; padding:1rem; border-radius:.75rem; border:1px solid var(--border); background:var(--card); }
+  .contact-item .lbl { font-size:.875rem; color:var(--muted); }
+  .contact-item .val { font-size:.875rem; font-weight:500; color:#fff; }
+  .form { padding:1.5rem; border-radius:1rem; border:1px solid var(--border); background:var(--card); }
+  .form label { display:block; font-size:.75rem; color:#cbd5e1; margin-bottom:.4rem; }
+  .form input, .form textarea { width:100%; padding:.75rem 1rem; border-radius:.75rem; background:rgba(255,255,255,.05); border:1px solid var(--border); color:#fff; font-size:.875rem; font-family:inherit; }
+  .form .field { margin-bottom:1rem; }
+  .form button { width:100%; padding:.75rem; border-radius:.75rem; background:#fff; color:#020617; font-weight:500; font-size:.875rem; border:0; cursor:pointer; }
+  /* footer */
+  footer { border-top:1px solid var(--border); background:#020617; padding:2.5rem 0; }
+  .foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; }
+  .foot .copy { font-size:.875rem; color:var(--muted); }
+  .foot .socials { display:flex; gap:1.25rem; }
+  .foot .socials a { color:var(--muted); }
+  .foot .socials a:hover { color:#fff; }
+  @media (max-width:768px) {
+    .nav-links { display:none; }
+    .about-grid, .contact-grid { grid-template-columns:1fr; }
+    .proj-grid { grid-template-columns:1fr; }
+    .card.feat { grid-column:span 1; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .pillars { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="#" class="brand">Anna Mishenkova</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-ghost">Get in Touch ↗</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> Available for new opportunities</span>
+    <h1>Never stop building and<br/><span class="grad">Enabling the systems</span></h1>
+    <p class="lead">Game Technology student at the University of Applied Sciences in Kajaani, Unity game developer with a broad background pursuing the goal of becoming a technical producer and founding my own game company there in Finland.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn-primary">View Projects ↗</a>
+      <a href="#contact" class="btn-secondary">✉ Get in Touch</a>
+    </div>
+    <dl class="stats">
+      <div><dt>3+</dt><dd>Years in games &amp; QA</dd></div>
+      <div><dt>10+</dt><dd>Projects shipped</dd></div>
+      <div><dt>4</dt><dd>Hackathons &amp; events</dd></div>
+      <div><dt>FI</dt><dd>Based in Finland</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About Me</span>
+        <h2>Rocky road to Finnish gamedev.</h2>
+        <p>My background bridges creative game design and rigorous engineering. I love finding the sweet spot where a product is both technically sound and genuinely fun to use. Whether I'm designing player systems, writing clean React components, or running a thorough QA pass, the goal is the same: ship something I'm proud of.</p>
+        <p>When I'm not building, you'll find me participating in game jams, exploring new frameworks, or out enjoying the Finnish outdoors.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><div class="ic">🎮</div><h3>Game Design</h3><p>Crafting mechanics, systems, and player experiences that are engaging and balanced.</p></div>
+        <div class="pillar"><div class="ic">💻</div><h3>Development</h3><p>Building modern web apps and tools with React, Tailwind, and clean, maintainable code.</p></div>
+        <div class="pillar"><div class="ic">🛡️</div><h3>Quality Assurance</h3><p>Rigorous testing workflows that catch bugs early and ship reliable, polished products.</p></div>
+        <div class="pillar"><div class="ic">📣</div><h3>Marketing</h3><p>Translating product value into clear messaging, launch campaigns, and community growth.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="proj-head">
+      <div><span class="eyebrow">Projects</span><h2>Selected work</h2></div>
+      <p>A mix of software products, game designs, and development tools — each built end to end.</p>
+    </div>
+    <div class="proj-grid">
+      <a class="card feat" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">🧠</span><div><h3>StudySync</h3><span class="feat-tag">Featured</span></div></div><span>↗</span></div>
+        <p>An AI-powered study planning app that generates personalized schedules, tracks progress, and adapts to your learning pace. Built with a focus on clean UX and smart automation.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">OpenAI</span><span class="tag">Node.js</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+      <a class="card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">⚔️</span><h3>RPG</h3></div><span>↗</span></div>
+        <p>A turn-based strategy game prototype exploring grid combat, ability synergies, and tight player feedback. Designed and balanced from scratch during a game jam.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game Design</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+      <a class="card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">🔧</span><h3>DevDash — Dev Toolkit</h3></div><span>↗</span></div>
+        <p>A lightweight dashboard of developer utilities — JSON formatter, regex tester, color palette generator — packaged as a fast, offline-first web app.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+      <a class="card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">🎮</span><h3>Blahavn</h3></div><span>↗</span></div>
+        <p>A pixel-art level editor with tile placement, layers, and export to common game engine formats. Designed for rapid prototyping by solo developers.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Canvas</span><span class="tag">TypeScript</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+      <a class="card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">💻</span><h3>QuestForge</h3></div><span>↗</span></div>
+        <p>A dialogue and quest scripting tool for narrative-driven games — visual node editor, branching logic, and export to JSON for any engine.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Zustand</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+      <a class="card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">📦</span><h3>TileStream</h3></div><span>↗</span></div>
+        <p>A procedural tile-map generator that creates varied terrain from noise parameters, with live preview and exportable tile sheets.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Procedural</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+      <a class="card" href="https://github.com" target="_blank" rel="noreferrer">
+        <div class="card-top"><div style="display:flex;gap:.75rem;align-items:center"><span class="card-ic">✨</span><h3>Lumen UI Kit</h3></div><span>↗</span></div>
+        <p>An open-source component library of game-style UI elements — health bars, inventory grids, tooltips — ready to drop into any web project.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Framer Motion</span></div>
+        <div class="card-foot"><span>github.com</span><span>View project ↗</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="eyebrow">Experience &amp; Background</span>
+    <h2>Where I've been</h2>
+    <div class="timeline" style="margin-top:3rem">
+      <div class="tl-item"><div class="tl-node">💼</div><div class="tl-card"><span class="tl-period">2022 — Present</span><h3>Game Designer &amp; QA Lead</h3><p class="org">Nordic Game Studio</p><p>Lead design on two shipped titles. Established QA pipelines, automated test coverage, and owned the post-launch live-ops balance.</p></div></div>
+      <div class="tl-item"><div class="tl-node">💻</div><div class="tl-card"><span class="tl-period">2021</span><h3>Software Developer</h3><p class="org">Freelance</p><p>Built web apps and internal tools for clients across fintech and education, specializing in React front-ends and clean API integrations.</p></div></div>
+      <div class="tl-item"><div class="tl-node">🎮</div><div class="tl-card"><span class="tl-period">2018 — 2019</span><h3>Game Designer and QA Specialist</h3><p class="org">SAB games — Indie Game Collective</p><p>Ran launch campaigns, social channels, and community events that grew the player base by 3x over a year.</p></div></div>
+      <div class="tl-item"><div class="tl-node">🎓</div><div class="tl-card"><span class="tl-period">2016 — 2019</span><h3>STEM Lyceum</h3><p class="org">Academic lyceum under Tashkent Institute of Textile and Light Industry</p><p>Specialized in advanced Math and Physics with university professors from the nuclear physics and advanced mathematics world.</p></div></div>
+      <div class="tl-item"><div class="tl-node">🏆</div><div class="tl-card"><span class="tl-period">2023</span><h3>Hackathon Participant</h3><p class="org">Junction Hackathon — Helsinki</p><p>Built a real-time multiplayer mini-game prototype in 48 hours with a team of four. Placed top 10 and earned an honourable mention for game design.</p></div></div>
+      <div class="tl-item"><div class="tl-node">🤝</div><div class="tl-card"><span class="tl-period">2022 — Present</span><h3>Volunteer Game Design Mentor</h3><p class="org">Kajaani Code Club</p><p>Mentor secondary-school students in game design and Unity basics, running weekly sessions and supporting their first game-jam entries.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Let's build something great.</h2>
+        <p>Have a project in mind, a role to fill, or just want to say hi? My inbox is always open — I'll do my best to get back to you within a day or two.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:hello@example.com"><span>✉</span><div><div class="lbl">Email</div><div class="val">hello@example.com</div></div></a>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+            <a class="contact-item" href="https://linkedin.com" target="_blank" rel="noreferrer"><span>in</span><span class="val">LinkedIn</span></a>
+            <a class="contact-item" href="https://github.com" target="_blank" rel="noreferrer"><span>⌥</span><span class="val">GitHub</span></a>
+          </div>
+          <div class="contact-item"><span>📍</span><div><div class="lbl">Location</div><div class="val">Finland — UTC+2</div></div></div>
+        </div>
+      </div>
+      <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Message sent ✓';">
+        <div class="field"><label>Name</label><input type="text" required placeholder="Your name" /></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label>Message</label><textarea rows="5" required placeholder="Tell me about your project..."></textarea></div>
+        <button type="submit">Send Message ➤</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="copy">© <span id="yr"></span> Anna Mishenkova</span>
+    <div class="socials"><a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:hello@example.com">Email</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
